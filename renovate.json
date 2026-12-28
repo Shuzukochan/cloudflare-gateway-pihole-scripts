@@ -1,12 +1,32 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended",
-    "config:js-app",
-    ":automergeBranch",
-    ":automergeMinor"
+    "github>mrrfv/renovate-config",
+    ":pinAllExceptPeerDependencies"
   ],
+  "minimumReleaseAge": "8 days",
+  "separateMultipleMajor": true,
   "github-actions": {
-    "fileMatch": ["^auto_update_github_action.yml$"]
-  }
+    "managerFilePatterns": ["/^auto_update_github_action\\.yml$/"]
+  },
+  "packageRules": [
+    {
+      "matchManagers": ["dockerfile"],
+      "pinDigests": true
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "pinDigests": true
+    },
+    {
+      "description": "Users copy this workflow, so keep its readable major tags",
+      "matchFileNames": ["auto_update_github_action.yml"],
+      "pinDigests": false
+    },
+    {
+      "description": "dry-run.yml exercises the code on every renovate/** branch, so non-major updates can automerge",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    }
+  ]
 }
